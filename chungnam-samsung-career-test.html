@@ -1,0 +1,657 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>충남삼성고의 하루 - 진로 유형 테스트</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <div class="phone">
+      <section class="screen active" id="startScreen">
+        <div class="brand">CHUNGNAM SAMSUNG ACADEMY</div>
+        <div class="start-main">
+          <h1>충남삼성고의<br />하루로 보는<br />진로 유형</h1>
+          <div class="hero-card" aria-label="충남삼성고등학교 사진">
+            <img src="images/chungnam-samsung-academy.jpg" alt="충남삼성고등학교 전경" />
+          </div>
+          <p class="subtitle">기상부터 EP2와 취침 전 면학까지, 하루의 선택으로 나의 직업흥미와 중요하게 여기는 가치를 함께 확인해보세요.</p>
+        </div>
+        <button class="start-button" id="startBtn" type="button">테스트 시작하기</button>
+        <p class="notice">Holland RIASEC 흥미 유형, 직업 가치관, 업무환경 선호와 문제해결 방식을 학교생활 상황으로 재구성한 진로박람회용 참고 테스트입니다.</p>
+      </section>
+
+      <section class="screen" id="testScreen">
+        <div class="test-top">
+          <div class="time" id="sceneTime">06:30</div>
+        </div>
+        <div class="progress" id="progressDots" aria-label="진행 상황"></div>
+        <h2 class="scene-title" id="sceneTitle"></h2>
+        <div class="question-visual" id="questionVisual" aria-label="문항 이미지">
+          <img class="scene-image" id="sceneImage" alt="" />
+          <div class="mini-school" id="miniSchool">
+            <div class="roof"></div>
+            <div class="building side-left"></div>
+            <div class="building side-right"></div>
+            <div class="building main"></div>
+            <div class="window w1"></div>
+            <div class="window w2"></div>
+            <div class="window w3"></div>
+            <div class="window w4"></div>
+            <div class="window w5"></div>
+            <div class="door"></div>
+          </div>
+        </div>
+        <p class="speech" id="questionText"></p>
+        <div class="options" id="options"></div>
+        <div class="question-actions">
+          <button class="ghost-button" id="prevBtn" type="button">이전</button>
+          <button class="primary-button" id="nextBtn" type="button" disabled>다음</button>
+        </div>
+      </section>
+
+      <section class="screen result-screen" id="resultScreen"></section>
+    </div>
+  </div>
+
+  <script>
+    const typeNames = {
+      R: "현실형",
+      I: "탐구형",
+      A: "예술형",
+      S: "사회형",
+      E: "진취형",
+      C: "관습형"
+    };
+
+    const valueNames = {
+      contribution: "도움·공헌",
+      stability: "안정·예측가능성",
+      growth: "성장·도전",
+      autonomy: "자율·내 방식"
+    };
+
+    const environmentNames = {
+      solo: "개인집중형",
+      team: "협업소통형",
+      field: "현장체험형",
+      creative: "창의자율형",
+      structured: "체계정리형"
+    };
+
+    const solvingNames = {
+      action: "실행시도형",
+      analysis: "원인분석형",
+      reframing: "관점전환형",
+      organizing: "정리계획형",
+      help_seeking: "질문협력형",
+      recovery: "회복조절형"
+    };
+
+    const questions = [
+      {
+        time: "06:30",
+        scene: "기상, 하루의 스위치를 켜는 순간",
+        image: "images/wake-up.jpg",
+        imageAlt: "충남삼성고 기숙사 방",
+        text: "알람이 울리고 하루가 시작됐다. 가장 자연스러운 첫 움직임은?",
+        options: [
+          { text: "몸을 먼저 깨우려고 가볍게 스트레칭하고 오늘 컨디션을 확인한다.", scores: { R: 2, C: 1 }, values: { stability: 1 }, environment: { field: 1 }, solving: { recovery: 1 } },
+          { text: "침대에서 오늘 할 일을 머릿속으로 그려보고 중요한 순서를 정한다.", scores: { C: 2, I: 1 }, values: { stability: 1 }, environment: { structured: 1 }, solving: { organizing: 1 } },
+          { text: "룸메이트에게 먼저 인사하고 함께 움직일 준비를 한다.", scores: { S: 2, E: 1 }, values: { contribution: 1 }, environment: { team: 1 }, solving: { help_seeking: 1 } },
+          { text: "오늘은 어제와 다르게 작은 변화를 하나 시도해보고 싶다.", scores: { A: 2, E: 1 }, values: { autonomy: 1 }, environment: { creative: 1 }, solving: { reframing: 1 } }
+        ]
+      },
+      {
+        time: "06:50",
+        scene: "아침 선택 활동, 몸과 머리를 깨우는 시간",
+        image: "images/morning-sports.png",
+        text: "아침 시간에 선택할 수 있는 활동이 있다면 더 끌리는 쪽은?",
+        options: [
+          { text: "운동장이나 체육관에서 몸을 쓰며 에너지를 올린다.", scores: { R: 2, E: 1 }, values: { growth: 1 }, environment: { field: 1 }, solving: { recovery: 1 } },
+          { text: "자율 면학으로 조용히 어려운 문제 하나를 끝까지 붙잡는다.", scores: { I: 2, C: 1 }, values: { growth: 1 }, environment: { solo: 1 }, solving: { analysis: 1 } },
+          { text: "함께할 친구들에게 말을 걸고 가볍게 시작 분위기를 만든다.", scores: { S: 2, E: 1 }, values: { contribution: 1 }, environment: { team: 1 }, solving: { organizing: 1 } },
+          { text: "아침에 떠오른 아이디어나 생각을 짧게 기록해둔다.", scores: { A: 2, I: 1 }, values: { autonomy: 1 }, environment: { creative: 1 }, solving: { reframing: 1 } }
+        ]
+      },
+      {
+        time: "07:50",
+        scene: "조식 후, 교실로 향하는 길",
+        image: "images/school-stairs.jpg",
+        text: "조식을 먹고 교실로 올라가는 길, 내가 가장 먼저 신경 쓰는 것은?",
+        options: [
+          { text: "준비물, 과제, 시간표를 확인하고 빠진 것이 없는지 본다.", scores: { C: 2, R: 1 }, values: { stability: 1 }, environment: { structured: 1 }, solving: { organizing: 1 } },
+          { text: "오늘 수업에서 나올 주제를 미리 떠올리며 궁금한 점을 생각한다.", scores: { I: 2, C: 1 }, values: { growth: 1 }, environment: { solo: 1 }, solving: { analysis: 1 } },
+          { text: "교실에 들어가며 같은 반 친구와 오늘 일정이나 할 일을 가볍게 맞춰본다.", scores: { S: 2, A: 1 }, values: { contribution: 1 }, environment: { team: 1 }, solving: { organizing: 1 } },
+          { text: "교실 게시물, 행사 포스터, 공간 분위기 같은 작은 변화가 눈에 들어온다.", scores: { A: 2, S: 1 }, values: { autonomy: 1 }, environment: { creative: 1 }, solving: { reframing: 1 } }
+        ]
+      },
+      {
+        time: "08:40",
+        scene: "1교시, 수업의 첫 몰입",
+        image: "images/classroom.jpg",
+        text: "새 단원을 배우기 시작했다. 내가 가장 몰입하는 방식은?",
+        options: [
+          { text: "직접 계산하고 실험하거나 손으로 해보며 원리를 확인한다.", scores: { R: 2, I: 1 }, values: { growth: 1 }, environment: { field: 1 }, solving: { action: 1 } },
+          { text: "왜 그런 결과가 나오는지 근거와 구조를 파고든다.", scores: { I: 2, C: 1 }, values: { growth: 1 }, environment: { solo: 1 }, solving: { analysis: 1 } },
+          { text: "배운 내용을 나만의 예시, 그림, 이야기로 바꿔 이해한다.", scores: { A: 2, I: 1 }, values: { autonomy: 1 }, environment: { creative: 1 }, solving: { reframing: 1 } },
+          { text: "헷갈린 부분을 선생님께 질문하거나 친구에게 설명해보며 정리한다.", scores: { S: 2, C: 1 }, values: { contribution: 1 }, environment: { team: 1 }, solving: { help_seeking: 1 } }
+        ]
+      },
+      {
+        time: "10:40",
+        scene: "3교시, 모둠 활동이 열렸다",
+        image: "images/team-room.jpg",
+        text: "팀 과제가 주어졌을 때 내가 자연스럽게 맡는 역할은?",
+        options: [
+          { text: "제작 담당을 맡아 필요한 재료와 구현 방법을 먼저 확인한다.", scores: { R: 2, C: 1 }, values: { stability: 1 }, environment: { field: 1 }, solving: { action: 1 } },
+          { text: "분석 담당을 맡아 자료를 비교하고 핵심 근거를 정리한다.", scores: { I: 2, R: 1 }, values: { growth: 1 }, environment: { structured: 1 }, solving: { analysis: 1 } },
+          { text: "기획 담당을 맡아 발표 흐름과 자료의 분위기를 잡는다.", scores: { A: 2, E: 1 }, values: { autonomy: 1 }, environment: { creative: 1 }, solving: { reframing: 1 } },
+          { text: "진행 담당을 맡아 역할을 나누고, 팀이 결과까지 가도록 이끈다.", scores: { E: 2, S: 1 }, values: { contribution: 1 }, environment: { team: 1 }, solving: { organizing: 1 } }
+        ]
+      },
+      {
+        time: "12:30",
+        scene: "점심시간, 진로 이야기가 나온 순간",
+        image: "images/dining-hall.jpg",
+        text: "점심시간에 진로 이야기가 나왔다. 더 끌리는 대화는?",
+        options: [
+          { text: "현장에서 실제로 쓰는 기술과 장비 이야기가 가장 궁금하다.", scores: { R: 2, E: 1 }, values: { growth: 1 }, environment: { field: 1 }, solving: { action: 1 } },
+          { text: "미래 기술이나 사회 변화가 왜 일어나는지 깊게 알고 싶다.", scores: { I: 2, A: 1 }, values: { growth: 1 }, environment: { solo: 1 }, solving: { analysis: 1 } },
+          { text: "영상, 디자인, 공연처럼 나만의 표현을 담는 결과물 이야기에 끌린다.", scores: { A: 2, S: 1 }, values: { autonomy: 1 }, environment: { creative: 1 }, solving: { reframing: 1 } },
+          { text: "사람을 돕거나 함께 성장하는 일을 할 때의 보람이 궁금하다.", scores: { S: 2, C: 1 }, values: { contribution: 1 }, environment: { team: 1 }, solving: { help_seeking: 1 } }
+        ]
+      },
+      {
+        time: "14:30",
+        scene: "6교시, 수행평가 중 돌발상황",
+        image: "images/lab.jpg",
+        text: "예상하지 못한 문제가 생겼다. 내가 먼저 하는 행동은?",
+        options: [
+          { text: "선생님께 확인한 뒤 가능한 해결 방법을 바로 시도한다.", scores: { R: 2, E: 1 }, values: { growth: 1 }, environment: { field: 1 }, solving: { action: 1 } },
+          { text: "문제가 생긴 조건을 비교해 원인을 좁혀간다.", scores: { I: 2, C: 1 }, values: { stability: 1 }, environment: { solo: 1 }, solving: { analysis: 1 } },
+          { text: "관점을 바꿔 더 흥미로운 방식으로 해결해본다.", scores: { A: 2, I: 1 }, values: { autonomy: 1 }, environment: { creative: 1 }, solving: { reframing: 1 } },
+          { text: "현재 상황을 정리하고, 팀원들과 역할을 다시 나눠 진행한다.", scores: { E: 2, S: 1 }, values: { contribution: 1 }, environment: { team: 1 }, solving: { organizing: 1 } }
+        ]
+      },
+      {
+        time: "15:30",
+        scene: "15:30 활동 시간, 무엇을 해볼까?",
+        image: "images/library.jpg",
+        text: "15:30 활동 시간이 주어진다면 가장 해보고 싶은 것은?",
+        options: [
+          { text: "실험 장치, 3D프린팅, 드론처럼 직접 만드는 활동이 끌린다.", scores: { R: 2, A: 1 }, values: { growth: 1 }, environment: { field: 1 }, solving: { action: 1 } },
+          { text: "논문 읽기, 데이터 분석, 탐구 보고서처럼 깊게 파는 활동이 끌린다.", scores: { I: 2, C: 1 }, values: { growth: 1 }, environment: { solo: 1 }, solving: { analysis: 1 } },
+          { text: "영상 제작, 문예 창작, 디자인, 공연 기획 활동이 끌린다.", scores: { A: 2, E: 1 }, values: { autonomy: 1 }, environment: { creative: 1 }, solving: { reframing: 1 } },
+          { text: "봉사, 진로 부스, 학급 이벤트처럼 현장 반응이 바로 보이는 활동이 끌린다.", scores: { E: 2, S: 1 }, values: { contribution: 1 }, environment: { team: 1 }, solving: { action: 1 } }
+        ]
+      },
+      {
+        time: "16:50",
+        scene: "ET, 방과후 활동과 1인 1기",
+        image: "images/gym.jpg",
+        text: "ET 시간에 나에게 가장 의미 있는 성취는?",
+        options: [
+          { text: "반복 연습 끝에 동작이나 기술이 몸에 익을 때 뿌듯하다.", scores: { R: 2, C: 1 }, values: { stability: 1 }, environment: { field: 1 }, solving: { action: 1 } },
+          { text: "한 주제를 오래 붙잡아 스스로 설명할 만큼 이해했을 때 뿌듯하다.", scores: { I: 2, S: 1 }, values: { growth: 1 }, environment: { solo: 1 }, solving: { analysis: 1 } },
+          { text: "내 스타일이 드러나는 결과물이나 표현 방식이 나왔을 때 뿌듯하다.", scores: { A: 2, R: 1 }, values: { autonomy: 1 }, environment: { creative: 1 }, solving: { reframing: 1 } },
+          { text: "팀원들과 역할이 맞아가며 함께 결과를 만들어낼 때 뿌듯하다.", scores: { E: 2, S: 1 }, values: { contribution: 1 }, environment: { team: 1 }, solving: { organizing: 1 } }
+        ]
+      },
+      {
+        time: "19:20",
+        scene: "EP1, 저녁 면학의 첫 집중",
+        image: "images/study-room.jpg",
+        text: "EP1이 시작됐다. 공부가 잘되고 있다고 느끼는 기준은?",
+        options: [
+          { text: "오늘 해야 할 분량을 계획대로 끝내고 체크 표시를 한다.", scores: { C: 2, R: 1 }, values: { stability: 1 }, environment: { structured: 1 }, solving: { organizing: 1 } },
+          { text: "어려운 개념 하나를 끝까지 파고들어 원리를 잡는다.", scores: { I: 2, C: 1 }, values: { growth: 1 }, environment: { solo: 1 }, solving: { analysis: 1 } },
+          { text: "공부한 내용을 나만의 구조나 이미지로 다시 정리한다.", scores: { A: 2, C: 1 }, values: { autonomy: 1 }, environment: { creative: 1 }, solving: { reframing: 1 } },
+          { text: "막히는 부분을 표시해두고 친구나 선생님께 질문할 내용을 정리한다.", scores: { S: 2, I: 1 }, values: { contribution: 1 }, environment: { structured: 1 }, solving: { help_seeking: 1 } }
+        ]
+      },
+      {
+        time: "21:10",
+        scene: "EP2, 늦은 밤의 선택",
+        image: "images/night-campus.png",
+        text: "EP2에 집중력이 떨어질 때 내가 다시 페이스를 찾는 방법은?",
+        options: [
+          { text: "틀린 이유를 분석해 같은 실수를 막는 규칙을 만든다.", scores: { I: 2, C: 1 }, values: { stability: 1 }, environment: { structured: 1 }, solving: { analysis: 1 } },
+          { text: "공부 방식을 바꿔 색깔, 도식, 예시로 새롭게 정리한다.", scores: { A: 2, I: 1 }, values: { autonomy: 1 }, environment: { creative: 1 }, solving: { reframing: 1 } },
+          { text: "수면쪽지를 쓰고 짧게 쉬며 컨디션을 회복한 뒤 다시 시작한다.", scores: { R: 2, C: 1 }, values: { stability: 1 }, environment: { structured: 1 }, solving: { recovery: 1 } },
+          { text: "오늘 혼자 해결하지 못한 부분을 표시해두고, 내일 친구에게 물어볼 내용을 정리한다.", scores: { S: 2, C: 1 }, values: { contribution: 1 }, environment: { structured: 1 }, solving: { help_seeking: 1 } }
+        ]
+      },
+      {
+        time: "23:20",
+        scene: "취침 전, 하루를 돌아보는 시간",
+        image: "images/dorm-night.png",
+        text: "하루를 마무리하며 가장 오래 남는 장면은?",
+        options: [
+          { text: "직접 해낸 결과물이 작동하거나 실력이 늘어난 것을 확인한 순간이 기억에 남는다.", scores: { R: 2, A: 1 }, values: { growth: 1 }, environment: { field: 1 }, solving: { action: 1 } },
+          { text: "복잡했던 내용이 연결되며 머릿속에서 구조가 잡힌 순간이 기억에 남는다.", scores: { I: 2, R: 1 }, values: { growth: 1 }, environment: { solo: 1 }, solving: { analysis: 1 } },
+          { text: "내 표현이나 아이디어가 내가 의도한 방식으로 잘 전달됐다고 느낀 순간이 기억에 남는다.", scores: { A: 2, S: 1 }, values: { autonomy: 1 }, environment: { creative: 1 }, solving: { reframing: 1 } },
+          { text: "내가 맡은 일을 끝까지 추진해서 결과를 만들고, 주변의 반응을 확인한 순간이 기억에 남는다.", scores: { E: 2, C: 1 }, values: { contribution: 1 }, environment: { team: 1 }, solving: { organizing: 1 } }
+        ]
+      }
+    ];
+
+    const displayOrders = [
+      [2, 0, 3, 1],
+      [1, 3, 0, 2],
+      [3, 1, 2, 0],
+      [2, 0, 3, 1],
+      [1, 3, 0, 2],
+      [2, 0, 3, 1],
+      [3, 1, 0, 2],
+      [1, 2, 0, 3],
+      [2, 0, 3, 1],
+      [3, 1, 2, 0],
+      [2, 0, 3, 1],
+      [1, 3, 0, 2]
+    ];
+
+    const profiles = {
+      R: {
+        title: "현장형 문제 해결가",
+        summary: "손으로 직접 해보고 실제 결과물을 만드는 과정에서 힘이 나는 진로 흥미입니다.",
+        clusters: ["공학·기술", "건축·환경", "보건의료 기술", "스포츠·실기"],
+        strengths: ["아이디어를 실제 결과물로 만드는 실행력이 좋습니다.", "복잡한 설명보다 직접 해보며 익히는 속도가 빠릅니다."],
+        cautions: ["계획이나 기록을 대충 넘기면 좋은 결과물이 남지 않을 수 있습니다.", "왜 그렇게 되는지 원리까지 정리하면 강점이 더 커집니다."]
+      },
+      I: {
+        title: "탐구형 분석가",
+        summary: "질문을 세우고 근거를 모아 원리를 밝히는 과정에서 몰입하는 진로 흥미입니다.",
+        clusters: ["과학·연구", "데이터·AI", "의생명", "환경·에너지"],
+        strengths: ["원인과 근거를 차분히 파고드는 힘이 있습니다.", "어려운 내용을 끝까지 붙잡고 구조화하는 데 강합니다."],
+        cautions: ["생각만 오래 하다가 시작이 늦어질 수 있습니다.", "쉽게 설명하는 연습을 하면 탐구 결과가 더 잘 전달됩니다."]
+      },
+      A: {
+        title: "창작형 표현가",
+        summary: "새로운 관점으로 의미를 만들고 사람에게 전달하는 과정에서 에너지를 얻는 진로 흥미입니다.",
+        clusters: ["디자인·미디어", "문화예술", "브랜드·광고", "게임·UX"],
+        strengths: ["평범한 내용을 자기만의 방식으로 바꾸는 감각이 좋습니다.", "보는 사람이 반응하는 포인트를 잘 잡습니다."],
+        cautions: ["아이디어가 많을수록 마감과 기준을 놓치기 쉽습니다.", "결과물의 목적과 대상이 분명할수록 표현력이 더 살아납니다."]
+      },
+      S: {
+        title: "공감형 성장 조력자",
+        summary: "사람의 변화와 성장을 돕는 일에서 보람을 크게 느끼는 진로 흥미입니다.",
+        clusters: ["교육·상담", "보건의료", "사회복지", "인사·조직문화"],
+        strengths: ["주변의 상태와 분위기를 잘 읽고 필요한 도움을 찾습니다.", "함께 정리하고 설명하는 상황에서 강점이 드러납니다."],
+        cautions: ["다른 사람을 챙기느라 자기 컨디션을 놓칠 수 있습니다.", "도움의 범위와 기준을 정하면 더 오래 안정적으로 도울 수 있습니다."]
+      },
+      E: {
+        title: "아이디어 실행가",
+        summary: "좋은 아이디어를 그냥 넘기지 않고 실제 활동으로 만들어볼 때 활력이 생기는 진로 흥미입니다.",
+        clusters: ["경영·창업", "마케팅", "법·정치·외교", "행사·프로젝트 운영"],
+        strengths: ["괜찮은 아이디어를 실제 활동으로 이어가려는 힘이 있습니다.", "역할을 나누고 분위기를 만드는 데 강합니다."],
+        cautions: ["속도가 빠를수록 세부 확인이 빠질 수 있습니다.", "같이 하는 사람들의 속도와 의견을 함께 챙기면 결과가 더 좋아집니다."]
+      },
+      C: {
+        title: "체계형 전문 관리자",
+        summary: "정확한 기준과 안정적인 구조 속에서 신뢰를 만드는 데 강한 진로 흥미입니다.",
+        clusters: ["회계·금융", "행정·공공기관", "법무·기록관리", "품질·운영관리"],
+        strengths: ["해야 할 일을 빠뜨리지 않고 안정적으로 마무리합니다.", "기준, 순서, 기록을 챙기는 능력이 좋습니다."],
+        cautions: ["정해진 방식에 익숙해지면 새로운 시도를 미룰 수 있습니다.", "가끔은 완벽하지 않아도 먼저 해보는 연습이 도움이 됩니다."]
+      }
+    };
+
+    const valueDescriptions = {
+      contribution: "내 일이 누군가에게 도움이 되거나 좋은 영향을 주는지를 중요하게 봅니다.",
+      stability: "예측 가능한 환경, 꾸준한 성장 경로, 안정적인 생활 리듬을 중요하게 봅니다.",
+      growth: "새로운 것을 배우고 더 어려운 목표에 도전하며 발전하는 느낌을 중요하게 봅니다.",
+      autonomy: "내 판단과 스타일을 살릴 수 있는 선택권과 자유도를 중요하게 봅니다."
+    };
+
+    const environmentDescriptions = {
+      solo: "혼자 깊게 생각하고 정리할 수 있는 환경에서 집중이 잘 살아납니다.",
+      team: "사람들과 의견을 나누고 함께 움직이는 환경에서 힘이 잘 납니다.",
+      field: "직접 보고 만지고 경험하는 현장형 환경에서 몰입이 잘 됩니다.",
+      creative: "자유롭게 표현하고 새롭게 구성할 수 있는 환경에서 강점이 살아납니다.",
+      structured: "계획, 기준, 절차가 분명한 환경에서 안정적으로 실력을 발휘합니다."
+    };
+
+    const solvingDescriptions = {
+      action: "가능한 방법을 먼저 시도하며 해결의 실마리를 찾는 편입니다.",
+      analysis: "조건과 원인을 차분히 비교하며 문제의 핵심을 좁혀가는 편입니다.",
+      reframing: "다른 관점이나 새로운 방식으로 문제를 다시 바라보는 편입니다.",
+      organizing: "상황을 정리하고 순서와 역할을 나누며 해결 흐름을 만드는 편입니다.",
+      help_seeking: "질문하고 설명을 주고받으며 함께 해결하는 방식에 익숙합니다.",
+      recovery: "컨디션과 리듬을 조절한 뒤 다시 집중하는 방식으로 문제를 다룹니다."
+    };
+
+    const blendText = {
+      R: "직업군을 고를 때는 실제로 무엇을 만들고 다루는지 확인해보면 좋습니다.",
+      I: "직업군을 고를 때는 어떤 질문을 연구하고 어떤 자료로 검증하는지 살펴보면 좋습니다.",
+      A: "직업군을 고를 때는 어떤 메시지를 어떤 형식으로 표현하는지 살펴보면 좋습니다.",
+      S: "직업군을 고를 때는 누구를 어떻게 돕고 성장시키는지 확인해보면 좋습니다.",
+      E: "직업군을 고를 때는 아이디어가 실제 활동이나 결과로 이어지는 과정을 살펴보면 좋습니다.",
+      C: "직업군을 고를 때는 어떤 기준과 절차로 신뢰를 만드는지 확인해보면 좋습니다."
+    };
+
+    const riasecReadings = {
+      R: {
+        drive: "직접 움직이고 결과물을 확인할 때 흥미가 잘 살아납니다.",
+        role: "아이디어를 실제 형태로 바꾸거나 도구, 장비, 몸의 감각을 활용하는 역할이 잘 맞습니다.",
+        stretch: "생각을 손으로 옮겨보는 경험을 조금씩 늘리면 진로 선택지가 넓어집니다."
+      },
+      I: {
+        drive: "왜 그런지 파고들고 근거를 찾을 때 몰입이 잘 생깁니다.",
+        role: "자료를 비교하고 원인을 분석하며 복잡한 문제를 차분히 정리하는 역할이 잘 맞습니다.",
+        stretch: "궁금한 점을 끝까지 확인하는 탐구 경험을 늘리면 강점이 더 분명해집니다."
+      },
+      A: {
+        drive: "새로운 관점으로 표현하거나 자기 방식으로 바꿔볼 때 힘이 납니다.",
+        role: "메시지, 디자인, 이야기, 분위기를 만들어 사람에게 전달하는 역할이 잘 맞습니다.",
+        stretch: "정답이 정해지지 않은 과제에서 나만의 방식을 시도해보면 흥미가 더 잘 드러납니다."
+      },
+      S: {
+        drive: "누군가의 이해, 변화, 성장을 돕는 장면에서 보람을 크게 느낍니다.",
+        role: "질문을 듣고 설명을 주고받으며 사람의 필요를 살피는 역할이 잘 맞습니다.",
+        stretch: "사람을 돕는 활동에서 내 기준과 컨디션도 함께 챙기면 강점이 오래 갑니다."
+      },
+      E: {
+        drive: "목표를 정하고 사람이나 자원을 움직여 결과를 만들 때 에너지가 납니다.",
+        role: "역할을 나누고 방향을 제안하며 활동이 실제 결과로 이어지게 만드는 역할이 잘 맞습니다.",
+        stretch: "작은 프로젝트라도 직접 기획하고 끝까지 밀어붙이는 경험이 도움이 됩니다."
+      },
+      C: {
+        drive: "기준, 순서, 기록이 분명할 때 안정적으로 실력을 발휘합니다.",
+        role: "빠진 것을 확인하고 계획대로 마무리하며 신뢰를 쌓는 역할이 잘 맞습니다.",
+        stretch: "정리한 계획을 바탕으로 새로운 시도까지 한 번씩 더해보면 가능성이 넓어집니다."
+      }
+    };
+
+    const startScreen = document.getElementById("startScreen");
+    const testScreen = document.getElementById("testScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const startBtn = document.getElementById("startBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const sceneTime = document.getElementById("sceneTime");
+    const sceneTitle = document.getElementById("sceneTitle");
+    const questionText = document.getElementById("questionText");
+    const sceneImage = document.getElementById("sceneImage");
+    const miniSchool = document.getElementById("miniSchool");
+    const optionsEl = document.getElementById("options");
+    const progressDots = document.getElementById("progressDots");
+
+    let current = 0;
+    const answers = [];
+
+    function show(screen) {
+      [startScreen, testScreen, resultScreen].forEach(item => item.classList.remove("active"));
+      screen.classList.add("active");
+    }
+
+    function renderProgress() {
+      progressDots.innerHTML = questions.map((_, index) => `<span class="${index <= current ? "active" : ""}"></span>`).join("");
+    }
+
+    function renderQuestion() {
+      const question = questions[current];
+      sceneTime.textContent = question.time;
+      sceneTitle.textContent = question.scene;
+      questionText.textContent = question.text;
+      if (question.image) {
+        sceneImage.src = question.image;
+        sceneImage.alt = question.imageAlt || question.scene;
+        sceneImage.hidden = false;
+        miniSchool.hidden = true;
+      } else {
+        sceneImage.removeAttribute("src");
+        sceneImage.alt = "";
+        sceneImage.hidden = true;
+        miniSchool.hidden = false;
+      }
+      const order = displayOrders[current] || question.options.map((_, index) => index);
+      optionsEl.innerHTML = order.map((optionIndex, displayIndex) => {
+        const option = question.options[optionIndex];
+        return `
+        <button class="option ${answers[current] === optionIndex ? "selected" : ""}" type="button" data-index="${optionIndex}">
+          <span class="mark">${displayIndex + 1}</span>
+          <span>${option.text}</span>
+        </button>
+      `;
+      }).join("");
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = answers[current] === undefined;
+      nextBtn.textContent = current === questions.length - 1 ? "결과 보기" : "다음";
+      renderProgress();
+    }
+
+    function careerScores() {
+      const result = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+      answers.forEach((optionIndex, questionIndex) => {
+        const optionScores = questions[questionIndex].options[optionIndex].scores;
+        if (!optionScores) return;
+        Object.entries(optionScores).forEach(([type, point]) => {
+          result[type] += point;
+        });
+      });
+      return result;
+    }
+
+    function valueScores() {
+      const result = { contribution: 0, stability: 0, growth: 0, autonomy: 0 };
+      answers.forEach((optionIndex, questionIndex) => {
+        const optionScores = questions[questionIndex].options[optionIndex].values;
+        if (!optionScores) return;
+        Object.entries(optionScores).forEach(([type, point]) => {
+          result[type] += point;
+        });
+      });
+      return result;
+    }
+
+    function environmentScores() {
+      const result = { solo: 0, team: 0, field: 0, creative: 0, structured: 0 };
+      answers.forEach((optionIndex, questionIndex) => {
+        const optionScores = questions[questionIndex].options[optionIndex].environment;
+        if (!optionScores) return;
+        Object.entries(optionScores).forEach(([type, point]) => {
+          result[type] += point;
+        });
+      });
+      return result;
+    }
+
+    function solvingScores() {
+      const result = { action: 0, analysis: 0, reframing: 0, organizing: 0, help_seeking: 0, recovery: 0 };
+      answers.forEach((optionIndex, questionIndex) => {
+        const optionScores = questions[questionIndex].options[optionIndex].solving;
+        if (!optionScores) return;
+        Object.entries(optionScores).forEach(([type, point]) => {
+          result[type] += point;
+        });
+      });
+      return result;
+    }
+
+    function rankedTypes(scoreMap, order) {
+      return Object.keys(scoreMap).sort((a, b) => {
+        if (scoreMap[b] !== scoreMap[a]) return scoreMap[b] - scoreMap[a];
+        return order.indexOf(a) - order.indexOf(b);
+      });
+    }
+
+    function radarChart(scoreMap) {
+      const order = ["R", "I", "A", "S", "E", "C"];
+      const max = Math.max(...Object.values(scoreMap), 1);
+      const center = 120;
+      const radius = 82;
+      const points = order.map((type, index) => {
+        const angle = -Math.PI / 2 + index * (Math.PI * 2 / order.length);
+        const valueRadius = radius * (scoreMap[type] / max);
+        return {
+          type,
+          x: center + Math.cos(angle) * valueRadius,
+          y: center + Math.sin(angle) * valueRadius,
+          lx: center + Math.cos(angle) * (radius + 20),
+          ly: center + Math.sin(angle) * (radius + 20)
+        };
+      });
+      const grid = [0.33, 0.66, 1].map(scale => {
+        const gridPoints = order.map((_, index) => {
+          const angle = -Math.PI / 2 + index * (Math.PI * 2 / order.length);
+          return `${center + Math.cos(angle) * radius * scale},${center + Math.sin(angle) * radius * scale}`;
+        }).join(" ");
+        return `<polygon points="${gridPoints}" class="radar-grid"></polygon>`;
+      }).join("");
+      return `
+        <svg class="radar-chart" viewBox="0 0 240 240" role="img" aria-label="RIASEC 육각형 그래프">
+          ${grid}
+          ${order.map((_, index) => {
+            const angle = -Math.PI / 2 + index * (Math.PI * 2 / order.length);
+            return `<line x1="${center}" y1="${center}" x2="${center + Math.cos(angle) * radius}" y2="${center + Math.sin(angle) * radius}" class="radar-axis"></line>`;
+          }).join("")}
+          <polygon points="${points.map(point => `${point.x},${point.y}`).join(" ")}" class="radar-fill"></polygon>
+          <polyline points="${points.map(point => `${point.x},${point.y}`).join(" ")} ${points[0].x},${points[0].y}" class="radar-line"></polyline>
+          ${points.map(point => `<circle cx="${point.x}" cy="${point.y}" r="4" class="radar-dot"></circle>`).join("")}
+          ${points.map(point => `<text x="${point.lx}" y="${point.ly}" text-anchor="middle" dominant-baseline="middle" class="radar-label">${point.type}</text>`).join("")}
+        </svg>
+      `;
+    }
+
+    function valueBars(valueMap, rankedValues) {
+      const max = Math.max(...Object.values(valueMap), 1);
+      return rankedValues.map(value => `
+        <div class="value-bar">
+          <div class="value-meta"><span>${valueNames[value]}</span><strong>${valueMap[value]}</strong></div>
+          <div class="value-track"><span style="width:${Math.round((valueMap[value] / max) * 100)}%"></span></div>
+        </div>
+      `).join("");
+    }
+
+    function supportBars(scoreMap, rankedKeys, names) {
+      const max = Math.max(...Object.values(scoreMap), 1);
+      return rankedKeys.map(key => `
+        <div class="value-bar">
+          <div class="value-meta"><span>${names[key]}</span><strong>${scoreMap[key]}</strong></div>
+          <div class="value-track"><span style="width:${Math.round((scoreMap[key] / max) * 100)}%"></span></div>
+        </div>
+      `).join("");
+    }
+
+    function riasecInterpretation(ranked) {
+      const main = ranked[0];
+      const sub = ranked[1];
+      const low = ranked[ranked.length - 1];
+      const mainReading = riasecReadings[main];
+      const subReading = riasecReadings[sub];
+      const lowReading = riasecReadings[low];
+      return `
+        <div class="riasec-reading">
+          <p><strong>${typeNames[main]}이 가장 높게 나온 결과</strong>는 ${mainReading.drive}</p>
+          <p><strong>${typeNames[sub]} 성향</strong>이 함께 보여서, ${subReading.role}</p>
+          <p><strong>${typeNames[low]} 점수가 낮게 나온 부분</strong>은 부족함이라기보다 아직 덜 익숙한 방식에 가깝습니다. ${lowReading.stretch}</p>
+        </div>
+      `;
+    }
+
+    function renderResult() {
+      const scoreMap = careerScores();
+      const valueMap = valueScores();
+      const environmentMap = environmentScores();
+      const solvingMap = solvingScores();
+      const ranked = rankedTypes(scoreMap, "RIASEC");
+      const rankedValues = rankedTypes(valueMap, ["contribution", "stability", "growth", "autonomy"]);
+      const rankedEnvironments = rankedTypes(environmentMap, ["solo", "team", "field", "creative", "structured"]);
+      const rankedSolving = rankedTypes(solvingMap, ["action", "analysis", "reframing", "organizing", "help_seeking", "recovery"]);
+      const main = ranked[0];
+      const sub = ranked[1];
+      const mainValue = rankedValues[0];
+      const mainEnvironment = rankedEnvironments[0];
+      const mainSolving = rankedSolving[0];
+      const profile = profiles[main];
+      resultScreen.innerHTML = `
+        <div class="brand">나의 진로 유형</div>
+        <div class="result-type">
+          <span class="result-kicker">${typeNames[main]} + ${typeNames[sub]} · ${valueNames[mainValue]}</span>
+          <h2>${profile.title}</h2>
+          <p>${profile.summary} ${blendText[main]}</p>
+        </div>
+        <div class="info-card">
+          <h3>RIASEC 흥미 그래프</h3>
+          ${radarChart(scoreMap)}
+          <div class="score-row">
+            ${Object.entries(scoreMap).map(([type, value]) => `<div><strong>${value}</strong>${type} ${typeNames[type]}</div>`).join("")}
+          </div>
+          ${riasecInterpretation(ranked)}
+        </div>
+        <div class="info-card">
+          <h3>직업 가치 그래프</h3>
+          ${valueBars(valueMap, rankedValues)}
+          <p class="card-note"><strong>${valueNames[mainValue]}</strong>: ${valueDescriptions[mainValue]}</p>
+        </div>
+        <div class="info-card">
+          <h3>업무환경 선호</h3>
+          ${supportBars(environmentMap, rankedEnvironments, environmentNames)}
+          <p class="card-note"><strong>${environmentNames[mainEnvironment]}</strong>: ${environmentDescriptions[mainEnvironment]}</p>
+        </div>
+        <div class="info-card">
+          <h3>문제해결 방식</h3>
+          ${supportBars(solvingMap, rankedSolving, solvingNames)}
+          <p class="card-note"><strong>${solvingNames[mainSolving]}</strong>: ${solvingDescriptions[mainSolving]}</p>
+        </div>
+        <div class="info-card">
+          <h3>강점 분석</h3>
+          <ul>${profile.strengths.map(item => `<li>${item}</li>`).join("")}</ul>
+        </div>
+        <div class="info-card">
+          <h3>보완하면 좋은 점</h3>
+          <ul>${profile.cautions.map(item => `<li>${item}</li>`).join("")}</ul>
+        </div>
+        <div class="info-card">
+          <h3>어울리는 직업군</h3>
+          <div class="chips">${profile.clusters.map(item => `<span class="chip">${item}</span>`).join("")}</div>
+        </div>
+        <div class="footer-actions">
+          <button class="primary-button" type="button" id="againBtn">다시 해보기</button>
+          <p class="small-note">이 결과는 진로를 결정하는 답안이 아니라, 나에게 맞는 탐색 방향을 찾기 위한 참고 자료입니다.</p>
+        </div>
+      `;
+      document.getElementById("againBtn").addEventListener("click", reset);
+      show(resultScreen);
+    }
+
+    function reset() {
+      current = 0;
+      answers.length = 0;
+      renderQuestion();
+      show(startScreen);
+    }
+
+    startBtn.addEventListener("click", () => {
+      current = 0;
+      answers.length = 0;
+      renderQuestion();
+      show(testScreen);
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (current === 0) return;
+      current -= 1;
+      renderQuestion();
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (answers[current] === undefined) return;
+      if (current === questions.length - 1) {
+        renderResult();
+      } else {
+        current += 1;
+        renderQuestion();
+      }
+    });
+
+    optionsEl.addEventListener("click", event => {
+      const option = event.target.closest(".option");
+      if (!option) return;
+      answers[current] = Number(option.dataset.index);
+      renderQuestion();
+    });
+  </script>
+</body>
+</html>
